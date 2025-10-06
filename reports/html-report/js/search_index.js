@@ -1,0 +1,1 @@
+var index = {"Tags":{},"Specs":{"DEMOQA Register Test Cases":["specs/example.html"]}};

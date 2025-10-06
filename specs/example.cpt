@@ -1,0 +1,32 @@
+#Url adresine gider
+*Sayfa URL'sine gider
+
+#Ad <firstname> ve <lastname> soyad kısımları doldurulur
+*Firstname elementine <firstname> girilir
+*Lastname elementine <lastname> girilir
+
+#Mail <mail> adresi doldurulur
+*Mail elementine <mail> girilir
+
+#Gender kısmına tıklanarak cinsiyet seçilir
+*Gender kısmına tıklanır
+
+#Mobile phone <phone> ve doğum günü <month> <year> bilgileri doldurulur
+*Mobile Phone elementine <phone> girilir
+*Ay <month> ve Yıl <year> bilgileri girilir
+
+#Subject kısmına istenen ders <subject> yazılır ve tıklanır
+*Subject elementine <subject> text bilgisi girilir ve ders seçilir
+
+#Hobbies kısmından music seçeneğine tıklanır
+*Hobiler içerisinden bir hobiye tıklanır
+
+#Dosya seçme kısmından seçilen görsel <picture> yüklenir
+*Picture alanında Dosya Seç butonuna tıklanır ve <picture> görseli yüklenir
+
+#Adres bilgisi<adress> girilir
+*CurrentAdress elementine <adress> girilir
+
+
+#Form gönderme butonuna tıklanır
+*Submit butonuna tıklanır

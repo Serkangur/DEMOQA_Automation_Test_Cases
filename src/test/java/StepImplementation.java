@@ -1,12 +1,12 @@
 
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.thoughtworks.gauge.Step;
 
 
 import driver.Driver;
 import org.junit.Assert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -19,17 +19,22 @@ import java.time.Duration;
 
 public class StepImplementation{
 
-    public WebElement find(By locator) {
-        return Driver.webDriver.findElement(locator);
+    WebDriverWait wait = new WebDriverWait(Driver.webDriver, Duration.ofSeconds(10));
+
+    public WebElement find(By locator){
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-
-
+    public WebElement scrollToElement(By locator) {
+        WebElement element = find(locator); // mevcut find metodunu kullan
+        ((JavascriptExecutor) Driver.webDriver).executeScript("arguments[0].scrollIntoView(true);", element);
+        return element;
+    }
 
 
     @Step("Firstname elementine <firstname> girilir")
     public void inputFirstName(String text) {
-       find(By.id("firstName")).sendKeys(text);
+        find(By.id("firstName")).sendKeys(text);
     }
 
 
@@ -40,7 +45,7 @@ public class StepImplementation{
 
     @Step("Mail elementine <mail> girilir")
     public void inputMailTextbox(String text) {
-        find(By.id("userEmail")).sendKeys(text);
+        scrollToElement(By.id("userEmail")).sendKeys(text);
     }
 
     @Step("Gender kısmına tıklanır")
@@ -50,7 +55,7 @@ public class StepImplementation{
 
     @Step("Mobile Phone elementine <phone> girilir")
     public void inputPhoneTextbox(String text) {
-        find(By.cssSelector("input.mr-sm-2#userNumber")).sendKeys(text);
+        scrollToElement(By.cssSelector("input.mr-sm-2#userNumber")).sendKeys(text);
     }
 
     @Step("Ay <month> ve Yıl <year> bilgileri girilir")
@@ -75,7 +80,7 @@ public class StepImplementation{
 
     @Step("Hobiler içerisinden bir hobiye tıklanır")
     public void clickToHobbiesCheckBox(){
-       find(By.xpath("//*[@for='hobbies-checkbox-3']")).click();
+        find(By.xpath("//*[@for='hobbies-checkbox-3']")).click();
     }
 
     @Step("Picture alanında Dosya Seç butonuna tıklanır ve <picture> görseli yüklenir")
@@ -88,6 +93,7 @@ public class StepImplementation{
                 + File.separator + "uploads"
                 + File.separator + picture;
         fileInput.sendKeys(fullPath);
+
     }
 
     @Step("CurrentAdress elementine <adress> girilir")
@@ -96,13 +102,23 @@ public class StepImplementation{
     }
 
 
-    @Step("State and City alanında Select State'den <state> değerini seç")
-    public void selectState(String state) {
-        find(By.cssSelector("div#state"));
-        WebElement option = new WebDriverWait(Driver.webDriver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.elementToBeClickable(By.xpath("//div[text()='" + state + "']")));
+
+    @Step("State <state> and City <city> alanında Select State'den  değerini seç")
+    public void selectState(String state,String city) {
+        scrollToElement(By.id("state")).click();
+        WebElement clickState = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[contains(@id,'react-select') and text()='" + state + "']")));
+        clickState.click();
+
+        scrollToElement(By.id("city")).click();
+        WebElement option = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[contains(@id,'react-select') and text()='" + city + "']")));
         option.click();
+
+
     }
+
+
 
     @Step("Submit butonuna tıklanır")
     public void submitForm() {

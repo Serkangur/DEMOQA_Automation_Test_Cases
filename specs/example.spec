@@ -1,6 +1,6 @@
 #DEMOQA Register Test Cases
 
-## TC-001 State ve City Bilgisi Seçilmeden Kayıt İşlemi
+## TC-001 Başarılı Kayıt İşlemi
 *Url adresine gider
 *Ad "Serkan" ve "Gür" soyad kısımları doldurulur
 *Mail "serkangur@gmail.com" adresi doldurulur
@@ -10,8 +10,11 @@
 *Hobbies kısmından music seçeneğine tıklanır
 *Dosya seçme kısmından seçilen görsel "pp.png" yüklenir
 *Adres bilgisi"Turkey,istanbul" girilir
+*State "NCR" ve City "Delhi" bilgisi girilir
 *Form gönderme butonuna tıklanır
 *Success ekranı metin doğrulama işlemini yap
+
+
 
 
 

@@ -27,6 +27,9 @@
 #Adres bilgisi<adress> girilir
 *CurrentAdress elementine <adress> girilir
 
+#State <state> ve City <city> bilgisi girilir
+*State <state> and City <city> alanında Select State'den  değerini seç
+
 
 #Form gönderme butonuna tıklanır
 *Submit butonuna tıklanır

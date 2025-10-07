@@ -5,23 +5,21 @@ import com.thoughtworks.gauge.Step;
 
 import driver.Driver;
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.File;
 import java.time.Duration;
+import java.util.List;
 
 
-public class StepImplementation{
+public class StepImplementation {
 
     WebDriverWait wait = new WebDriverWait(Driver.webDriver, Duration.ofSeconds(10));
 
-    public WebElement find(By locator){
+    public WebElement find(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
@@ -59,7 +57,7 @@ public class StepImplementation{
     }
 
     @Step("Ay <month> ve Yıl <year> bilgileri girilir")
-    public void inputDateOfBirth(String month,String year) {
+    public void inputDateOfBirth(String month, String year) {
 
         find(By.id("dateOfBirthInput")).sendKeys("");
         Select selectYear = new Select(find(By.className("react-datepicker__year-select")));
@@ -79,7 +77,7 @@ public class StepImplementation{
 
 
     @Step("Hobiler içerisinden bir hobiye tıklanır")
-    public void clickToHobbiesCheckBox(){
+    public void clickToHobbiesCheckBox() {
         find(By.xpath("//*[@for='hobbies-checkbox-3']")).click();
     }
 
@@ -102,9 +100,8 @@ public class StepImplementation{
     }
 
 
-
     @Step("State <state> and City <city> alanında Select State'den  değerini seç")
-    public void selectState(String state,String city) {
+    public void selectStateandCity(String state, String city) {
         scrollToElement(By.id("state")).click();
         WebElement clickState = wait.until(ExpectedConditions.elementToBeClickable(
                 By.xpath("//div[contains(@id,'react-select') and text()='" + state + "']")));
@@ -115,24 +112,41 @@ public class StepImplementation{
                 By.xpath("//div[contains(@id,'react-select') and text()='" + city + "']")));
         option.click();
 
-
     }
 
+    @Step("State <state> değerini seç")
+    public void selectState(String state) {
+        scrollToElement(By.id("state")).click();
+        WebElement clickState = wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//div[contains(@id,'react-select') and text()='" + state + "']")));
+        clickState.click();
+    }
+
+    @Step("City alanını State alanından önce seçme")
+    public boolean selectFirstlyCity() {
+
+        try {
+            wait.until(ExpectedConditions.elementToBeClickable(By.id("city")));
+            // Eğer buraya gelirse element tıklanabilir → false döndür
+            return false;
+        } catch (TimeoutException e) {
+            // TimeoutException → element tıklanabilir değil → true döndür
+            return true;
+        }
+
+    }
 
 
     @Step("Submit butonuna tıklanır")
     public void submitForm() {
-        find(By.id("submit")).click();
+        scrollToElement(By.id("submit")).click();
     }
-
-
 
 
     @Step("Bellirtilen urlye gidilir")
     public void url_gitme() {
         Driver.webDriver.get("https://demoqa.com/automation-practice-form");
     }
-
 
 
     @Step("Success ekranı metin doğrulama işlemini yap")
@@ -142,17 +156,101 @@ public class StepImplementation{
         Assert.assertEquals("Thanks for submitting the form", actualMessage);
     }
 
-
+    @Step("Success ekranı doğrulama işlemini yap")
+    public void isDisplaySuccessMessage() {
+        List<WebElement> successElements = Driver.webDriver.findElements(By.cssSelector("div.table-responsive"));
+        if (successElements.isEmpty()) {
+            Assert.assertTrue(true);
+        } else {
+            Assert.assertFalse(successElements.get(0).isDisplayed());
+        }
+    }
 
     @Step("Sayfa URL getir")
     public String getCurrentUrl() {
         return Driver.webDriver.getCurrentUrl();
     }
 
+    @Step("Url adresi doğrulanır")
+    public void verifyCurrentUrl() {
+        String actualUrl = Driver.webDriver.getCurrentUrl();
+        Assert.assertEquals("https://demoqa.com/automation-practice-form", actualUrl);
+    }
+
     @Step("Sayfa URL'sine gider")
     public static void goToUrl() {
         Driver.webDriver.get("https://demoqa.com/automation-practice-form");
     }
+
+    @Step("Submit butonu disable olması doğrulama")
+    public static void checkDisable() {
+        WebElement submitBtn = Driver.webDriver.findElement(By.id("submit"));
+        Assert.assertFalse( "Submit butonu gelecekteki tarih ile aktif olmamalı!",submitBtn.isEnabled());
+    }
+
+    @Step("Sayfa yenilenince bilgiler siliniyor mu diye kontrol edilir")
+    public void refreshFormPage() {
+        Driver.webDriver.navigate().refresh();
+      String firstname= find(By.id("firstName")).getAttribute("value");
+      Assert.assertTrue("",firstname.isEmpty());
+
+    }
+
+    @Step("Sayısal değer girilemez doğruluma")
+    public void checkFirstName() {
+        WebElement firstNameCell = find(By.cssSelector("td:nth-child(2)"));
+        String firstNameValue = firstNameCell.getText();
+
+        if (firstNameValue.matches(".*\\d.*")) {
+            Assert.fail("First Name alanına sayısal değer girilemez! (Girilen: " + firstNameValue + ")");
+        } else {
+            System.out.println("First Name alanı geçerli: " + firstNameValue);
+        }
+
+    }
+
+    @Step("Karakter sınırı <sayi> doğrulama")
+    public void checkCharacterValue(int sayi) {
+        WebElement table = find(By.cssSelector("tbody tr:nth-child(9) td:nth-child(2)"));
+        String row = table.getText();
+
+        if (row.length()>sayi) {
+            Assert.fail("Adres alanı 200 karakteri geçmemeli! (Girilen karakter sayısı: " + row.length() + ")");
+        } else {
+            System.out.println("Adres alanı geçerli. Karakter sayısı: " + row.length());
+        }
+
+    }
+
+    @Step("Firstname Karakter sınırı <sayi> doğrulama")
+    public void checkFirstnameCharacterValue(int sayi) {
+        WebElement table = find(By.cssSelector("td:nth-child(2)"));
+        String row = table.getText();
+
+        if (row.length()>sayi) {
+            Assert.fail("Adres alanı 20 karakteri geçmemeli! (Girilen karakter sayısı: " + row.length() + ")");
+        } else {
+            System.out.println("Adres alanı geçerli. Karakter sayısı: " + row.length());
+        }
+
+    }
+
+    @Step("Lastname Karakter sınırı <sayi> doğrulama")
+    public void checkLastnameCharacterValue(int sayi) {
+        WebElement table = find(By.cssSelector("td:nth-child(2)"));
+        String row = table.getText();
+
+        if (row.length()>sayi) {
+            Assert.fail("Adres alanı 20 karakteri geçmemeli! (Girilen karakter sayısı: " + row.length() + ")");
+        } else {
+            System.out.println("Adres alanı geçerli. Karakter sayısı: " + row.length());
+        }
+
+    }
+
+
+
+
 
 
 }

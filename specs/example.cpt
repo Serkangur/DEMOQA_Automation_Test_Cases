@@ -33,3 +33,18 @@
 
 #Form gönderme butonuna tıklanır
 *Submit butonuna tıklanır
+
+#Kayıt işlemi gerçekleşmediği doğrulanır
+*Success ekranı doğrulama işlemini yap
+
+#City alanının state alanında önce seçilemediği doğrulanır
+*City alanını State alanından önce seçme
+
+#Adress kısmına karakter sınırını aşan değer <sayi> girme
+*Karakter sınırı <sayi> doğrulama
+
+#Firstname kısmına karakter sınırını aşan değer <sayi> girme sonrası kontrol
+*Firstname Karakter sınırı <sayi> doğrulama
+
+#Lastname kısmına karakter sınırını aşan değer <sayi> girme sonrası kontrol
+*Lastname Karakter sınırı <sayi> doğrulama
